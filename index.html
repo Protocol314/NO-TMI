@@ -68,14 +68,14 @@
       justify-content: center;
       width: min(90%, 740px);
       margin: 0 auto;
-      padding: 32px 0 56px;
+      padding: 32px 0 44px;
       text-align: center;
     }
 
     h1 {
-      width: 82%;
+      width: 76%;
       color: var(--green);
-      margin: 0 auto 35px;
+      margin: 0 auto 24px;
       filter: drop-shadow(0 0 28px #97ff5615);
     }
 
@@ -97,7 +97,7 @@
     }
 
     figure {
-      margin: 48px 0 0;
+      margin: 32px 0 0;
       background: #101215;
       border: 1px solid #33363a;
       border-radius: 13px;
@@ -159,15 +159,88 @@
       background: var(--green);
     }
 
+    .install {
+      margin-top: 24px;
+      border: 1px solid #33363a;
+      border-radius: 13px;
+      background: #101215;
+      text-align: left;
+    }
+
+    .snippet {
+      display: grid;
+      grid-template-columns: 108px 1fr 86px;
+      align-items: center;
+      gap: 16px;
+      padding: 18px 20px;
+    }
+
+    .snippet + .snippet { border-top: 1px solid #2a2c31; }
+
+    h3 {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font: 600 15px system-ui, sans-serif;
+    }
+
+    h3 svg { width: 18px; color: var(--green); }
+    code { color: #b9bec6; font: 13.5px/1.6 var(--mono); }
+    code b { color: var(--green); font-weight: normal; }
+    code span { display: inline-block; white-space: nowrap; }
+
+    button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 9px;
+      border: 1px solid #3a3d42;
+      border-radius: 7px;
+      background: #1a1c20;
+      color: #e6e9ed;
+      font: 13px/32px var(--mono);
+      cursor: pointer;
+    }
+
+    button::before {
+      content: "";
+      width: 9px;
+      height: 10px;
+      border: 1.5px solid;
+      border-radius: 2px;
+      box-shadow: -3px -3px #1a1c20, -4px -4px currentColor;
+      margin: 3px 0 0 4px;
+    }
+
+    button:hover, button:focus-visible, button.copied {
+      color: var(--green);
+      border-color: #76b956;
+    }
+
+    button.copied::before { display: none; }
+
     @media (prefers-reduced-motion: no-preference) {
       .cursor { animation: blink 1.2s step-end infinite; }
       @keyframes blink { 65% { opacity: 0; } }
     }
 
-    @media (max-height: 760px) {
-      header { padding-block: 20px; }
-      h1 { margin-bottom: 24px; }
-      figure { margin-top: 30px; }
+    @media (max-height: 850px) and (min-width: 800px) {
+      header { padding-block: 17px; }
+      main { padding: 18px 0 22px; }
+      h1 { width: 65%; margin-bottom: 15px; }
+      p { margin-top: 7px; }
+      figure { margin-top: 20px; }
+      .shell { padding-block: 16px; }
+      .diff { margin-block: 12px; }
+      .diff div { padding-block: 4px; }
+      .install { margin-top: 18px; }
+      .snippet { padding-block: 13px; }
+    }
+
+    @media (max-width: 799px) {
+      .snippet { grid-template-columns: 1fr 86px; padding: 16px; gap: 10px; }
+      code { grid-area: 2 / 1 / 3 / 3; text-wrap: balance; }
     }
 
     @media (max-width: 620px) {
@@ -231,6 +304,49 @@
         <div class="prompt" aria-hidden="true"><span class="cursor"></span></div>
       </div>
     </figure>
+    <section class="install" aria-label="Install and use NO-TMI">
+      <div class="snippet">
+        <h3>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="1.5" y="2.5" width="17" height="15" rx="3"/>
+            <path d="M2 7h16M6.5 7v10"/>
+          </svg>
+          Codex app
+        </h3>
+        <code><b>$skill-installer</b> Install and apply <span>NO-TMI</span> in this chat. <span>--repo Protocol314/NO-TMI</span> <span>--path . --name no-tmi</span></code>
+        <button type="button" aria-label="Copy Codex app prompt">Copy</button>
+      </div>
+      <div class="snippet">
+        <h3>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2 4l6 6-6 6m8 0h8"/>
+          </svg>
+          Codex CLI
+        </h3>
+        <code><b>codex</b> "Use skill-installer to install and apply <span>NO-TMI.</span> <span>--repo Protocol314/NO-TMI</span> <span>--path . --name no-tmi"</span></code>
+        <button type="button" aria-label="Copy Codex CLI command">Copy</button>
+      </div>
+    </section>
   </main>
+  <script>
+    for (const button of document.querySelectorAll('.snippet button')) {
+      button.onclick = async () => {
+        const code = button.previousElementSibling;
+        try {
+          await navigator.clipboard.writeText(code.textContent);
+        } catch {
+          window.getSelection().selectAllChildren(code);
+          if (!document.execCommand('copy')) return;
+          window.getSelection().removeAllRanges();
+        }
+        button.textContent = 'Copied!';
+        button.classList.add('copied');
+        setTimeout(() => {
+          button.textContent = 'Copy';
+          button.classList.remove('copied');
+        }, 1600);
+      };
+    }
+  </script>
 </body>
 </html>

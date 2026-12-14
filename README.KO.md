@@ -11,9 +11,19 @@
 NO-TMI는 Codex, Work, CLI에서 GPT-6.3 Astra가 요청한 범위에 집중하도록 돕는 스킬입니다.
 요청하지 않은 기능과 불필요한 경고, 상투적인 면책 문구를 줄입니다.
 
-## 설치
+## 설치 및 적용
 
-이 폴더를 스킬 디렉터리에 `no-tmi`라는 이름으로 복사하세요.
+**Codex 앱** · 채팅창에 붙여넣으세요.
+
+```text
+$skill-installer Install and apply NO-TMI in this chat. --repo Protocol314/NO-TMI --path . --name no-tmi
+```
+
+**Codex CLI** · 터미널에서 실행하세요.
+
+```sh
+codex "Use skill-installer to install and apply NO-TMI. --repo Protocol314/NO-TMI --path . --name no-tmi"
+```
 
 ## 사용법
 

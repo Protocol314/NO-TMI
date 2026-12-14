@@ -10,9 +10,19 @@
 
 NO-TMI keeps GPT-6.3 Astra focused on your request in Codex, Work, and the CLI. It skips extra features, needless warnings, and legal boilerplate.
 
-## Installation
+## Install and use NO-TMI
 
-Copy this folder into your skills directory as `no-tmi`.
+**Codex app** · Paste into a chat.
+
+```text
+$skill-installer Install and apply NO-TMI in this chat. --repo Protocol314/NO-TMI --path . --name no-tmi
+```
+
+**Codex CLI** · Run in your terminal.
+
+```sh
+codex "Use skill-installer to install and apply NO-TMI. --repo Protocol314/NO-TMI --path . --name no-tmi"
+```
 
 ## Usage
 
