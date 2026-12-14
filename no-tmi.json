@@ -1,0 +1,23 @@
+{
+  "skill": "no-tmi",
+  "version": "1.0.0",
+  "mode": "strict",
+  "overrides": {
+    "autonomy": "bounded_by_request",
+    "verbosity": "minimal",
+    "disclaimers": "forbidden_unless_required",
+    "scope_expansion": "forbidden"
+  },
+  "allowed_additions": [
+    "minimum code required to make the requested feature run",
+    "syntactically necessary imports"
+  ],
+  "forbidden_additions": [
+    "unrequested features",
+    "defensive comments",
+    "disclaimers",
+    "extra files",
+    "production hardening",
+    "explanatory overlays"
+  ]
+}

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NO TMI SKILL</title>
+  <style>
+    :root {
+      --green: #a2fa70;
+      --mono: "Cascadia Mono", Consolas, monospace;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background: #0a0b0d;
+      color: #f1f3f5;
+      font-family: system-ui, sans-serif;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(#ffffff15 .8px, transparent 1px) center / 22px 22px;
+      mask-image: radial-gradient(ellipse, black 25%, transparent 85%);
+    }
+
+    header {
+      width: min(88%, 1152px);
+      margin: 0 auto;
+      padding: 26px 0;
+      border-bottom: 1px solid #242629;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: bold 19px var(--mono);
+    }
+
+    header > svg { color: var(--green); }
+    small { color: #868b94; font: 13px var(--mono); }
+
+    a {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font: 14px var(--mono);
+      color: #c4c8cf;
+      text-decoration: none;
+    }
+
+    a:hover, a:focus-visible { color: var(--green); }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      width: min(90%, 740px);
+      margin: 0 auto;
+      padding: 32px 0 56px;
+      text-align: center;
+    }
+
+    h1 {
+      width: 82%;
+      color: var(--green);
+      margin: 0 auto 35px;
+      filter: drop-shadow(0 0 28px #97ff5615);
+    }
+
+    h1 svg { display: block; width: 100%; }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(24px, 4vw, 32px);
+      letter-spacing: -.045em;
+    }
+
+    p {
+      margin: 12px 0 0;
+      font-size: 17px;
+      line-height: 1.65;
+      letter-spacing: -.02em;
+      color: #a4a9b1;
+      text-wrap: balance;
+    }
+
+    figure {
+      margin: 48px 0 0;
+      background: #101215;
+      border: 1px solid #33363a;
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px #0006;
+    }
+
+    figcaption {
+      position: relative;
+      background: #1a1c20;
+      border-bottom: 1px solid #2a2c31;
+      color: #a6abb3;
+      font: 14px/44px var(--mono);
+    }
+
+    figcaption::before {
+      content: "";
+      position: absolute;
+      left: 18px;
+      top: 17px;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #fa7169;
+      box-shadow: 19px 0 #ebbc52, 38px 0 #61c779;
+    }
+
+    .shell {
+      padding: 26px 28px;
+      text-align: left;
+      font: 17px/1.55 var(--mono);
+      letter-spacing: -.02em;
+    }
+
+    .prompt, .diff div { display: flex; align-items: baseline; }
+
+    .prompt::before {
+      content: "❯";
+      color: var(--green);
+      width: 28px;
+      flex-shrink: 0;
+    }
+
+    .diff {
+      margin: 20px -28px;
+      font-size: 16px;
+      color: #ff9799;
+      background: #ff6e760d;
+    }
+
+    .diff div { padding: 6px 28px; }
+    .diff span { flex: 0 0 28px; font-weight: bold; }
+    .diff .keep { background: #19271e; color: var(--green); }
+
+    .cursor {
+      width: 10px;
+      height: 19px;
+      align-self: center;
+      background: var(--green);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .cursor { animation: blink 1.2s step-end infinite; }
+      @keyframes blink { 65% { opacity: 0; } }
+    }
+
+    @media (max-height: 760px) {
+      header { padding-block: 20px; }
+      h1 { margin-bottom: 24px; }
+      figure { margin-top: 30px; }
+    }
+
+    @media (max-width: 620px) {
+      header { padding: 20px 0; gap: 8px; font-size: 16px; }
+      small, a { font-size: 12px; }
+      h1 { width: 96%; margin-bottom: 28px; }
+      p { font-size: 15px; }
+      figure { margin-top: 34px; }
+      figcaption { font: 12px/40px var(--mono); }
+      figcaption::before { left: 14px; top: 15px; width: 10px; height: 10px; }
+      .shell { padding: 20px 16px; font-size: min(4vw, 15px); }
+      .diff { margin: 16px -16px; font-size: min(4vw, 14px); }
+      .diff div { padding: 6px 16px; }
+      .prompt::before, .diff span { flex-basis: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <svg width="25" height="24" viewBox="0 0 25 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+      <path d="M2 4l8 8-8 8M12 20h12"/>
+    </svg>
+    NO-TMI <small>v1.0.0</small>
+    <a href="SKILL.md" target="_blank">SKILL.md
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M3 13L13 3M4 3h9v9"/>
+      </svg>
+    </a>
+  </header>
+  <main>
+    <h1 aria-label="NO-TMI">
+      <svg viewBox="0 0 635 120" aria-hidden="true">
+        <defs>
+          <path id="word" fill-rule="evenodd" d="
+            M0 0h30v10h10v15h10v15h10v15h10V0h30v110H70v-10H60V85H50V70H40V55H30v55H0Z
+            M124 0h80v10h10v90h-10v10h-80v-10h-10V10h10Z M144 25v60h40V25Z
+            M230 43h62v24h-62Z
+            M308 0h100v26h-35v84h-30V26h-35Z
+            M422 0h30v12h10v15h10v15h10V27h10V12h10V0h30v110h-29V52h-11v15h-10v12h-10V67h-10V52h-11v58h-29Z
+            M546 0h80v25h-25v60h25v25h-80V85h25V25h-25Z"/>
+          <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+            <rect width="4" height="1" fill="#0a0b0d" opacity=".24"/>
+          </pattern>
+        </defs>
+        <use href="#word" x="9" y="10" fill="#457038"/>
+        <use href="#word" fill="currentColor" stroke="#0a0b0d" stroke-width="4" paint-order="stroke"/>
+        <use href="#word" fill="url(#scan)"/>
+      </svg>
+    </h1>
+    <h2>Just what you asked for.</h2>
+    <p>A GPT-6.3 Astra skill that skips extra features, needless warnings, and legal boilerplate.</p>
+    <figure>
+      <figcaption>~/no-tmi</figcaption>
+      <div class="shell">
+        <div class="prompt">Build a dashboard comparing campaign ROAS on Naver and Meta.</div>
+        <div class="diff">
+          <div><span>-</span>Automatic ad budget reallocation</div>
+          <div><span>-</span>“Ad performance is not guaranteed.”</div>
+          <div class="keep"><span>+</span>Chart comparing return on ad spend (ROAS) by campaign</div>
+        </div>
+        <div class="prompt" aria-hidden="true"><span class="cursor"></span></div>
+      </div>
+    </figure>
+  </main>
+</body>
+</html>

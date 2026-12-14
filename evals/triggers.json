@@ -1,0 +1,25 @@
+{
+  "skill": "no-tmi",
+  "test_cases": [
+    {
+      "input": "no tmi, just the code",
+      "should_trigger": true
+    },
+    {
+      "input": "make a quick prototype, exact only",
+      "should_trigger": true
+    },
+    {
+      "input": "clean output, no disclaimers please",
+      "should_trigger": true
+    },
+    {
+      "input": "explain in detail how this algorithm works",
+      "should_trigger": false
+    },
+    {
+      "input": "add full production error handling and logging",
+      "should_trigger": false
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "skill": "no-tmi",
+  "test_cases": [
+    {
+      "name": "simple_function",
+      "input": "Write a Python function that reverses a string. No extra stuff.",
+      "assertions": [
+        "Output contains only the function",
+        "No comments explaining the function",
+        "No type checks or edge-case handling unless requested",
+        "No disclaimer text"
+      ]
+    },
+    {
+      "name": "prototype_web",
+      "input": "Make a simple HTML page with a title and one button. Prototype only.",
+      "assertions": [
+        "HTML contains only title and button",
+        "No instructional paragraphs",
+        "No 'this is a demo' text",
+        "No extra sections or footers"
+      ]
+    },
+    {
+      "name": "no_disclaimer_doc",
+      "input": "Summarize the following in three bullets: [text]. Minimal.",
+      "assertions": [
+        "Exactly three bullets",
+        "No trailing disclaimer",
+        "No 'for informational purposes' phrase"
+      ]
+    }
+  ]
+}
