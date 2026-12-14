@@ -4,7 +4,9 @@
 [![MIT License](https://img.shields.io/badge/license-MIT-76baff?style=flat-square)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/Protocol314/NO-TMI?style=flat-square&logo=github&color=f6c85f)](https://github.com/Protocol314/NO-TMI/stargazers)
 
-[한국어](README.KO)
+[![NO-TMI • Just what you asked for.](no-tmi-og.png)](https://protocol314.github.io/NO-TMI/)
+
+[Project website](https://protocol314.github.io/NO-TMI/) · [한국어](README.KO.md)
 
 NO-TMI keeps GPT-6.3 Astra focused on your request in Codex, Work, and the CLI. It skips extra features, needless warnings, and legal boilerplate.
 
